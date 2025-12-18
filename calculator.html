@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcolatrice Semplice con Flask</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="calculator-container">
+        <h1> Calcolatrice Flask</h1>
+
+        <div class="result-display">
+            <p>{{ result if result is not none else '0' }}</p>
+        </div>
+<!-- creo dove inserire i numeri -->
+        <form method="POST" action="/">
+            <div class="input-group"> 
+                <input type="number" name="num1" placeholder="Primo numero" required step="any">
+            </div>
+            
+            <div class="input-group">
+                <input type="number" name="num2" placeholder="Secondo numero" required step="any">
+            </div>
+<!-- creo i tasti degli operatori -->
+            <div class="button-grid">
+                <button type="submit" name="operation" value="add" class="operator">+</button>
+                <button type="submit" name="operation" value="subtract" class="operator">-</button>
+                <button type="submit" name="operation" value="multiply" class="operator">×</button>
+                <button type="submit" name="operation" value="divide" class="operator">÷</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
